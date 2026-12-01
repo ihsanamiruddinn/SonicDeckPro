@@ -1,0 +1,314 @@
+<!-- File: SonicDeckPro/splashscreen.html -->
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starting SonicDeck Pro...</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0d0f12;
+        color: #f1f5f9;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .splash-card {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 26px 30px 22px;
+        background:
+          radial-gradient(circle at 88% 14%, rgba(6, 182, 212, 0.14), transparent 45%),
+          radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.14), transparent 50%),
+          linear-gradient(160deg, #13171e 0%, #0d0f12 65%, #090b0e 100%);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+
+      .top-accent {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #10b981 0%, #06b6d4 50%, #10b981 100%);
+        background-size: 200% 100%;
+        animation: shimmer 2.2s linear infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: 0% 0%;
+        }
+        100% {
+          background-position: 200% 0%;
+        }
+      }
+
+      .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 18px 18px;
+        pointer-events: none;
+      }
+
+      .header-row {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .edition-pill {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        color: #6ee7b7;
+      }
+
+      .engine-spec {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size: 10px;
+        color: #64748b;
+      }
+
+      .hero {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin: 8px 0;
+      }
+
+      .logo-box {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.16));
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        box-shadow: 0 0 28px -4px rgba(16, 185, 129, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .eq-bar {
+        width: 4px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #34d399 0%, #06b6d4 100%);
+        animation: eqPulse 1.1s ease-in-out infinite;
+      }
+
+      .eq-bar:nth-child(1) {
+        height: 16px;
+        animation-delay: 0s;
+      }
+      .eq-bar:nth-child(2) {
+        height: 30px;
+        animation-delay: 0.15s;
+      }
+      .eq-bar:nth-child(3) {
+        height: 40px;
+        animation-delay: 0.3s;
+      }
+      .eq-bar:nth-child(4) {
+        height: 26px;
+        animation-delay: 0.45s;
+      }
+      .eq-bar:nth-child(5) {
+        height: 18px;
+        animation-delay: 0.6s;
+      }
+
+      @keyframes eqPulse {
+        0%,
+        100% {
+          transform: scaleY(0.65);
+          opacity: 0.8;
+        }
+        50% {
+          transform: scaleY(1.08);
+          opacity: 1;
+        }
+      }
+
+      .brand-info h1 {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #ffffff;
+        line-height: 1.15;
+      }
+
+      .brand-info h1 span {
+        color: #10b981;
+      }
+
+      .brand-info p {
+        margin-top: 5px;
+        font-size: 12px;
+        color: #94a3b8;
+        line-height: 1.4;
+      }
+
+      .progress-section {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .status-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+      }
+
+      .status-text {
+        color: #cbd5e1;
+        font-weight: 500;
+      }
+
+      .status-pct {
+        font-family: "JetBrains Mono", Consolas, monospace;
+        color: #34d399;
+        font-weight: 700;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        width: 12%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.65);
+        transition: width 0.25s ease-out;
+      }
+
+      .footer-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 10px;
+        color: #64748b;
+      }
+
+      .footer-meta strong {
+        color: #94a3b8;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="splash-card" data-tauri-drag-region>
+      <div class="top-accent"></div>
+      <div class="grid-overlay"></div>
+
+      <div class="header-row" data-tauri-drag-region>
+        <span class="edition-pill">Studio Edition v1.0.0</span>
+        <span class="engine-spec">48kHz / 32-BIT FLOAT</span>
+      </div>
+
+      <div class="hero" data-tauri-drag-region>
+        <div class="logo-box">
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+        </div>
+        <div class="brand-info">
+          <h1>SONICDECK <span>PRO</span></h1>
+          <p>Real-Time Voice Changer, Dual-Bus WASAPI Router &amp; Polyphonic Soundboard</p>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="status-line">
+          <span id="statusText" class="status-text">Memulai mesin audio WASAPI...</span>
+          <span id="statusPct" class="status-pct">15%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="footer-meta">
+          <span>Developed by <strong>Ihsan Amiruddin</strong></span>
+          <span>Starting Studio Console...</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            if (window.__TAURI_INTERNALS__ && typeof window.__TAURI_INTERNALS__.invoke === "function") {
+              window.__TAURI_INTERNALS__.invoke("show_splashscreen").catch(function () {});
+            }
+          });
+        });
+
+        const steps = [
+          { pct: 32, text: "Memulai mesin audio WASAPI 48kHz..." },
+          { pct: 64, text: "Memuat WSOLA Pitch & Cepstral Formant DSP..." },
+          { pct: 88, text: "Menyiapkan 16-Slot Soundboard & Global Hotkey..." },
+          { pct: 100, text: "Membuka Konsol Studio SonicDeck Pro..." }
+        ];
+
+        const statusText = document.getElementById("statusText");
+        const statusPct = document.getElementById("statusPct");
+        const progressFill = document.getElementById("progressFill");
+
+        let idx = 0;
+        const timer = window.setInterval(function () {
+          if (idx >= steps.length) {
+            window.clearInterval(timer);
+            return;
+          }
+          const step = steps[idx++];
+          if (statusText) statusText.textContent = step.text;
+          if (statusPct) statusPct.textContent = step.pct + "%";
+          if (progressFill) progressFill.style.width = step.pct + "%";
+        }, 280);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Rust / Tauri Build Artifacts
+src-tauri/target/
+src-tauri/gen/
+
+# Release Staging & Packaged Archives
+release_pkg/
+*.zip
+
+# IDE & OS Files
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+publish_github.ps1
