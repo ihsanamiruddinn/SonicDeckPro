@@ -1,21 +1,13 @@
-# Dependencies & Build Outputs
-node_modules/
-dist/
-dist-ssr/
-*.local
+﻿# Abaikan semua file
+*
 
-# Rust / Tauri Build Artifacts
-src-tauri/target/
-src-tauri/gen/
+# Izinkan file dasar
+!.gitignore
+!README.md
+!LICENSE
 
-# Release Staging & Packaged Archives
-release_pkg/
-*.zip
-
-# IDE & OS Files
-.vscode/*
-!.vscode/extensions.json
-.DS_Store
-Thumbs.db
-
-publish_github.ps1
+# Izinkan folder dokumentasi dan gambar BESERTA isinya
+!assets/
+!assets/**/*
+!docs/
+!docs/**/*
