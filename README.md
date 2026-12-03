@@ -25,7 +25,7 @@
 <br />
 
 <p align="center">
-  <img src="assets/screenshots/Capture.PNG" alt="Tampilan Konsol Studio SonicDeck Pro" width="860">
+  <img src="assets/screenshots/Capture.PNG?v=2" alt="Tampilan Konsol Studio SonicDeck Pro" width="860">
 </p>
 
 </div>
